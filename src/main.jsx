@@ -1,12 +1,28 @@
-import { StrictMode } from 'react'
+import { StrictMode, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.jsx'
-import { FluentProvider, webLightTheme } from '@fluentui/react-components';
+import { FluentProvider, teamsLightTheme, teamsDarkTheme } from '@fluentui/react-components';
+import { theme } from "./theme";
+import { ThemeContext } from './contexts/ThemeContext';
 
+
+const Root = () => {
+  const [isDark, setIsDark] = useState(false); // default light
+
+  const toggleTheme = () => setIsDark(prev => !prev);
+
+  const currentTheme = isDark ? teamsDarkTheme : teamsLightTheme;
+
+  return (
+    <ThemeContext.Provider value={{ isDark, toggleTheme, currentTheme }}>
+      <FluentProvider theme={currentTheme}>
+        <App />
+      </FluentProvider>
+    </ThemeContext.Provider>
+  );
+};
 
 createRoot(document.getElementById('root')).render(
-  <FluentProvider theme={webLightTheme}>
-    <App />
-  </FluentProvider>,
+  <Root />,
 )
