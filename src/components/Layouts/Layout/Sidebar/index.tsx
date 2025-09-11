@@ -72,13 +72,22 @@ const Dashboard = bundleIcon(Board20Filled, Board20Regular);
 
 import { useIsMobile } from '@/hooks';
 
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
+import InboxSidebarContent from './components/InboxSidebarContent';
+import ContactsSidebarContent from './components/ContactsSidebarContent';
 
 
 type DrawerType = Required<DrawerProps>["type"];
 
 export default function Sidebar({ isOpen, setIsOpen }) {
+    const location = useLocation();
     const isSmallScreen = useIsMobile();
+
+
+    const isInbox = location.pathname.startsWith('/inbox');
+    const isSettings = location.pathname.startsWith('/settings');
+    const isContacts = location.pathname.startsWith('/people');
+
     const navigate = useNavigate();
 
     const styles = useStyles();
@@ -94,28 +103,8 @@ export default function Sidebar({ isOpen, setIsOpen }) {
     const restoreFocusSourceAttributes = useRestoreFocusSource();
 
 
-    const personalInboxes = [
-        { name: 'Inbox', route: '/inbox', icon: <MailInboxRegular className={styles.icon20} /> },
-        { name: 'Sent', route: '/inbox/sent', icon: <SendRegular className={styles.icon20} /> },
-        { name: 'Drafts', route: '/inbox/drafts', icon: <DocumentRegular className={styles.icon20} /> },
-        { name: 'Junk email', route: '/inbox/junk', icon: <MailWarningRegular className={styles.icon20} /> },
-        { name: 'Deleted', route: '/inbox/deleted', icon: <DeleteRegular className={styles.icon20} /> },
-    ];
-
-    const sharedInboxes = [
-        { name: 'all', route: '/inbox/shared-all', icon: <CircleRegular className={styles.icon20} /> },
-        { name: 'dev', route: '/inbox/dev', icon: <CircleRegular className={styles.icon20} /> },
-        { name: 'sales', route: '/inbox/sales', icon: <CircleRegular className={styles.icon20} /> },
-        { name: 'support', route: '/inbox/support', icon: <CircleRegular className={styles.icon20} /> },
-        { name: 'test 1', route: '/inbox/test1', icon: <CircleRegular className={styles.icon20} /> },
-        { name: 'Deleted', route: '/inbox/deleted', icon: <DeleteRegular className={styles.icon20} /> },
-    ];
-
-
-
     return (
         <>
-
             <NavDrawer
                 defaultSelectedValue="2"
                 defaultSelectedCategoryValue=""
@@ -124,54 +113,15 @@ export default function Sidebar({ isOpen, setIsOpen }) {
                 //multiple={isMultiple}
                 className={styles.nav}
                 defaultOpenCategories={['0', '1']}
-                onOpenChange={(_, { open }) => setIsOpen(open)} 
+                onOpenChange={(_, { open }) => setIsOpen(open)}
             >
                 <NavDrawerBody>
+                    {isInbox && <InboxSidebarContent />}
 
-                    {/* <NavDrawerHeader>
-                        <Tooltip content="Close Navigation" relationship="label">
-                            <Hamburger onClick={() => setIsOpen(!isOpen)} />
-                        </Tooltip>
-                    </NavDrawerHeader> */}
-                    <NavCategory value="0">
-                        <NavCategoryItem >
-                            Personal Inbox
-                        </NavCategoryItem>
+                    {isContacts && <ContactsSidebarContent />}
 
-                        <NavSubItemGroup >
-                            {personalInboxes.map((item, index) => (
-                                <NavSubItem
-                                    key={index}
-                                    //href={item.route} 
-                                    onClick={() => navigate(item.route)}
-                                    value={index.toString()}
-                                >
-                                    {item.icon}  {item.name}
-                                </NavSubItem>
-                            ))}
-                        </NavSubItemGroup>
-                    </NavCategory>
-
-                    <NavDivider />
-
-                    <NavCategory value="1" >
-                        <NavCategoryItem>
-                            Shared Inbox
-                        </NavCategoryItem>
-                        <NavSubItemGroup>
-                            {sharedInboxes.map((item, index) => (
-                                <NavSubItem
-                                    key={index}
-                                    //  href={item.route} 
-                                    onClick={() => navigate(item.route)}
-                                    value={index.toString()}>
-                                    {item.icon} {item.name}
-                                </NavSubItem>
-                            ))}
-                        </NavSubItemGroup>
-                    </NavCategory>
                 </NavDrawerBody>
-            </NavDrawer>
+            </NavDrawer >
         </>
     );
 }

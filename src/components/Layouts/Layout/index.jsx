@@ -1,6 +1,7 @@
 import { Outlet } from 'react-router-dom';
 import { useState } from 'react';
 import { Stack } from '@mui/material';
+import { CollapsedListWidthContextProvider } from '@/contexts/CollapsedListWidthContext';
 
 
 import Header from './Header';
@@ -25,7 +26,9 @@ const Layout = () => {
                 <Sidebar isOpen={isOpen} setIsOpen={setIsOpen} />
 
                 <Stack flex={1} sx={{ p: 2 }}>
-                    <Outlet />
+                    <CollapsedListWidthContextProvider>
+                        <Outlet />
+                    </CollapsedListWidthContextProvider>
                 </Stack>
             </Stack>
 

@@ -1,15 +1,19 @@
+import { useParams } from "react-router-dom";
 import EmailListRenderer from "./EmailListRenderer";
 
 
-const EmailListContent = ({
-
-}) => {
+const EmailListContent = ({ emailList }) => {
+    const { emailId: isOpenedMail, inboxName } = useParams();
 
 
 
     return (
         <>
-            <EmailListRenderer />
+            <EmailListRenderer
+                {...{
+                    emailList
+                }}
+            />
         </>
     );
 };

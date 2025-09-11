@@ -28,7 +28,7 @@ const NavIcons = () => {
     >
       <Button size="large" appearance="transparent" className={styles.iconButton} icon={<MailRegular />} onClick={() => navigate('/inbox')} />
       <Button size="large" appearance="transparent" className={styles.iconButton} icon={<CalendarMonthRegular />} onClick={() => navigate('/calendar')} />
-      <Button size="large" appearance="transparent" className={styles.iconButton} icon={<PeopleRegular />} onClick={() => navigate('/people')} />
+      <Button size="large" appearance="transparent" className={styles.iconButton} icon={<PeopleRegular />} onClick={() => navigate('/people/private/lists')} />
     </Stack>
   );
 };

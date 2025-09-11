@@ -12,6 +12,8 @@ import LayoutWithOutSidebar from '@/components/Layouts/Layout/LayoutWithoutSideb
 import EmailsListPage from '@/pages/EmailsListPage';
 import CalendarPage from '@/pages/CalendarPage';
 import ContactsPage from '@/pages/ContactsPage';
+import EmailBodyPage from '@/pages/EmailBodyPage';
+import ContactDetailsPage from '@/pages/ContactDetailsPage';
 
 
 function App() {
@@ -28,9 +30,40 @@ function App() {
 
               {/* Inbox + sub-inboxes */}
               <Route path="/inbox">
+                {/* /inbox */}
                 <Route index element={<EmailsListPage />} />
-                <Route path=":inboxName" element={<EmailsListPage />} />
-                {/* <Route path=":inboxName/message/:emailId" element={<EmailBodyPage />} /> */}
+                <Route element={<EmailsListPage />} >
+                  <Route path="message/:emailId" element={<EmailBodyPage />} />
+                </Route>
+                {/* /inbox/message/:emailId */}
+
+                {/* /inbox/:inboxName */}
+                <Route path=":inboxName" element={<EmailsListPage />}>
+                  {/* /inbox/:inboxName/message/:emailId */}
+                  <Route path="message/:emailId" element={<EmailBodyPage />} />
+                </Route>
+              </Route>
+              {/* <Route
+                path={'/people'}
+                element={<ContactsPage />}
+              /> */}
+              <Route path={'/people'}>
+                {/* Default redirect */}
+                <Route
+                  index
+                  element={
+                    <Navigate
+                      to={'/private/contacts'}
+                      replace
+                    />
+                  }
+                />
+
+                {/* Visibility + type route */}
+                <Route path=":visibility/:type" element={<ContactsPage />}>
+                  {/* Nested contact details */}
+                  <Route path=":contactId" element={<ContactDetailsPage />} />
+                </Route>
               </Route>
             </Route>
             <Route element={<LayoutWithOutSidebar />}>
@@ -38,10 +71,7 @@ function App() {
                 path={'/calendar'}
                 element={<CalendarPage />}
               />
-              <Route
-                path={'/people'}
-                element={<ContactsPage />}
-              />
+
             </Route>
           </Route>
 
